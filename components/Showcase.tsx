@@ -1,4 +1,17 @@
 import Image from "next/image";
+import AppleBadge from "@/public/appstore-badge.svg";
+import GoogleBadge from "@/public/googleplay-badge.png";
+import QuranImage from "@/public/quran.png";
+import AudioImage from "@/public/audio.png";
+import PrayingTimeImage from "@/public/prayertime.png";
+import PrayingImage from "@/public/praying.png";
+import Showcase3 from "@/public/showcase/showcase3.png";
+import Showcase4 from "@/public/showcase/showcase4.png";
+import Showcase7 from "@/public/showcase/showcase7.png";
+import Showcase8 from "@/public/showcase/showcase8.png";
+
+
+
 
 export default function Showcase() {
   return (
@@ -9,7 +22,7 @@ export default function Showcase() {
           <div>
             <p className="flex items-center gap-2 text-sm text-gray-500 mb-4 uppercase tracking-wide">
               <Image
-                src="/quran.png"
+                src={QuranImage}
                 alt="Quran icon"
                 width={20}
                 height={20}
@@ -29,12 +42,12 @@ export default function Showcase() {
 
             <div className="flex flex-row flex-wrap items-center gap-4 mb-4">
               <a
-                href="https://play.google.com/apps/internaltest/4700814727800688543"
+                href="https://play.google.com/store/apps/details?id=com.geodevcode.rashad"
                 aria-label="Download on the App Store"
                 className="inline-block h-13 transition hover:opacity-80"
               >
                 <Image
-                  src="/appstore-badge.svg"
+                  src={AppleBadge}
                   alt="Download on the App Store"
                   width={155}
                   height={52}
@@ -42,12 +55,12 @@ export default function Showcase() {
                 />
               </a>
               <a
-                href="https://play.google.com/apps/internaltest/4700814727800688543"
+                href="https://play.google.com/store/apps/details?id=com.geodevcode.rashad"
                 aria-label="Get it on Google Play"
                 className="inline-block h-13 transition hover:opacity-80"
               >
                 <Image
-                  src="/googleplay-badge.png"
+                  src={GoogleBadge}
                   alt="Get it on Google Play"
                   width={174}
                   height={52}
@@ -62,7 +75,7 @@ export default function Showcase() {
 
           <div className="flex justify-center md:justify-end">
             <Image
-              src="/showcase/showcase3.png"
+              src={Showcase3}
               alt="Ar-rashad app phone mockup"
               width={250}
               height={250}
@@ -83,7 +96,7 @@ export default function Showcase() {
           <div className="text-center">
             <div className="flex justify-center mb-6">
               <Image
-                src="/prayertime.png"
+                src={PrayingTimeImage}
                 alt="prayer time icon"
                 width={64}
                 height={64}
@@ -103,7 +116,7 @@ export default function Showcase() {
           <div className="text-center">
             <div className="flex justify-center mb-6">
               <Image
-                src="/quran.png"
+                src={QuranImage}
                 alt="Quran icon"
                 width={64}
                 height={64}
@@ -123,7 +136,7 @@ export default function Showcase() {
           <div className="text-center">
             <div className="flex justify-center mb-6">
               <Image
-                src="/audio.png"
+                src={AudioImage}
                 alt="Audio icon"
                 width={64}
                 height={64}
@@ -143,7 +156,7 @@ export default function Showcase() {
           <div className="text-center">
             <div className="flex justify-center mb-6">
               <Image
-                src="/praying.png"
+                src={PrayingImage}
                 alt="Prayer time icon"
                 width={64}
                 height={64}
@@ -220,10 +233,10 @@ export default function Showcase() {
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
           {/* Screenshot placeholders */}
           {[
-            { label: "Onboarding", imageUrl: "/showcase/showcase3.png" },
-            { label: "Home", imageUrl: "/showcase/showcase8.png" },
-            { label: "Explore Library", imageUrl: "/showcase/showcase7.png" },
-            { label: "Learn", imageUrl: "/showcase/showcase4.png" },
+            { label: "Onboarding", imageUrl: Showcase3 },
+            { label: "Home", imageUrl: Showcase8 },
+            { label: "Explore Library", imageUrl: Showcase7 },
+            { label: "Learn", imageUrl: Showcase4 },
           ].map((screen, idx) => (
             <div key={idx} className="text-center">
               <div className="rounded-3xl lg:aspect-[9/19] mb-2 flex items-center justify-center">

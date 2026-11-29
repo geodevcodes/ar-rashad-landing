@@ -1,8 +1,9 @@
 "use client";
-
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import BrandLogo from "@/public/brandlogo1.png";
+
 
 const NAV_LINKS = [
   { href: "/privacy", label: "Privacy Policy" },
@@ -20,9 +21,9 @@ export default function Navbar() {
           <Link href="/" className="flex items-center justify-center gap-2">
             <div className="text-2xl">
               <Image
-                src="/brandlogo.png"
+                src={BrandLogo}
                 width={100}
-                height={158}
+                height={100}
                 alt="Ar-rashad brandlogo image"
                 priority
                 className="h-12 w-auto"
