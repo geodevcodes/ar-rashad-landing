@@ -59,9 +59,9 @@ Visit [http://localhost:3000](http://localhost:3000) to see your application run
 
 # Deployment
 
-AWS Amplify was used to deploy the app.
+Cloudflare was used to deploy the app.
 
-- [AWS AMPLIFY](https://us-east-1.console.aws.amazon.com/amplify)
+- [CLOUDFLARE](https://www.cloudflare.com/)
 
 # License
 
