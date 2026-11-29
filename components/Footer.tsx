@@ -23,7 +23,7 @@ export default function Footer() {
           ))}
         </div>
         <p className="text-sm text-gray-500">
-          Made with 💚 by Rasheed Olatunde
+          Made with &#x2764; by Ar-Rashad Team
         </p>
       </div>
     </footer>
