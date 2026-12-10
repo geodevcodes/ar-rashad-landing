@@ -18,7 +18,7 @@ const APP_DEFAULT_TITLE =
   "Ar-Rashad Academy - Islamic Learning App | Qur'an, Courses & Daily Duas";
 const APP_TITLE_TEMPLATE = "%s | Ar-Rashad Academy";
 const APP_DESCRIPTION =
-  "Ar-Rashad Academy brings guided Islamic courses, the Qur'an, trusted reciters, together in one app, so you can learn at your own pace, wherever you are. Available on web, iOS and Android.";
+  "Ar-Rashad Academy is an Islamic learning platform offering structured courses in Qur'an, Arabic, Tajweed, Islamic studies, and more for learners of all ages. Available on web, IOS, and Android.";
 
 export const metadata: Metadata = {
   applicationName: APP_NAME,

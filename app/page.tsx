@@ -1,6 +1,6 @@
+import Showcase from "@/components/Showcase";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import Showcase from "@/components/Showcase";
 
 export default function Home() {
   return (
