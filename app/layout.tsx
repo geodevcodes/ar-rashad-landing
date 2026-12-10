@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const imageUrl = `${process.env.NEXT_PUBLIC_APP_URL}/opengraph-image.png`;
+const imageUrl = `${process.env.NEXT_PUBLIC_APP_URL}/opengraph-image.jpeg`;
 const APP_NAME = "Ar-Rashad Academy";
 const APP_DEFAULT_TITLE =
   "Ar-Rashad Academy - Islamic Learning App | Qur'an, Courses & Daily Duas";
