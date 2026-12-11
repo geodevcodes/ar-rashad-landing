@@ -27,24 +27,26 @@ export default function Navbar() {
         >
           <Link
             href="/"
-            className="flex items-center gap-2.5 text-ink transition hover:opacity-90"
+            className="group flex items-center gap-3 text-ink transition hover:opacity-90"
           >
-            <Image
-              src={BrandLogo}
-              width={48}
-              height={48}
-              alt="Ar-Rashad Academy logo"
-              priority
-              className="h-10 w-auto"
-              placeholder="blur"
-            />
-            <div className="leading-tight">
-              <span className="block text-sm font-semibold tracking-tight text-ink sm:text-base">
-                Ar-Rashad Academy
-              </span>
-              <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-ink-secondary sm:block">
-                Islamic Learning
-              </span>
+            <div className="flex size-12 items-center justify-center rounded-xl border border-border-light bg-surface p-1 transition group-hover:scale-105">
+              <Image
+                src={BrandLogo}
+                width={48}
+                height={48}
+                alt="Ar-Rashad Academy logo"
+                priority
+                className="h-full w-full object-contain"
+                placeholder="blur"
+              />
+            </div>
+            <div>
+              <p className="text-base font-bold leading-tight tracking-tight text-ink">
+                Ar-Rashad
+              </p>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-brand-accent">
+                Academy
+              </p>
             </div>
           </Link>
 
@@ -77,7 +79,8 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className={`${btnPrimary} hidden sm:inline-flex`}
             >
-              Start Learning
+              {/* Start Learning */}
+              Login
               <LuArrowUpRight className="size-3.5" aria-hidden="true" />
             </a>
 

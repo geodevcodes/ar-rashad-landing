@@ -96,13 +96,13 @@ export default function Footer() {
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
             <Link href="/" className="group inline-flex items-center gap-3">
-              <div className="flex size-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 p-1.5 transition group-hover:scale-105">
+              <div className="flex size-12 items-center justify-center rounded-xl border border-white/20 bg-white/10 p-1 transition group-hover:scale-105">
                 <Image
                   src={BrandLogo}
                   alt="Ar-Rashad Academy logo"
                   width={48}
                   height={48}
-                  className="h-full w-auto object-contain"
+                  className="h-full w-full object-contain"
                 />
               </div>
               <div>
