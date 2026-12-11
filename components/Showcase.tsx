@@ -1,271 +1,310 @@
 import Image from "next/image";
-import AppleBadge from "@/public/appstore-badge.svg";
-import GoogleBadge from "@/public/googleplay-badge.png";
+import Link from "next/link";
+import {
+  LuArrowUpRight,
+  LuBell,
+  LuCalendar,
+  LuCompass,
+  LuLayers,
+  LuSparkles,
+} from "react-icons/lu";
 import QuranImage from "@/public/quran.png";
-import AudioImage from "@/public/audio.png";
-import PrayingTimeImage from "@/public/prayertime.png";
-import PrayingImage from "@/public/praying.png";
 import Showcase3 from "@/public/showcase/showcase3.png";
-import Showcase4 from "@/public/showcase/showcase4.png";
-import Showcase7 from "@/public/showcase/showcase7.png";
 import Showcase8 from "@/public/showcase/showcase8.png";
+import AppPreviewTabs from "@/components/AppPreviewTabs";
+import CurriculumExplorer from "@/components/CurriculumExplorer";
+import FeaturedCarousel from "@/components/FeaturedCarousel";
+import StoreBadges from "@/components/StoreBadges";
+import {
+  CONTAINER,
+  WEB_APP_URL,
+  btnOutline,
+  btnPrimary,
+} from "@/lib/button-styles";
 
-
-
+const CONSISTENCY_PILLARS = [
+  {
+    icon: LuCalendar,
+    tag: "Calendar",
+    title: "Islamic Calendar",
+    description:
+      "Keep track of important Hijri dates, Ramadan series, and live study milestones right alongside your weekly schedule.",
+  },
+  {
+    icon: LuLayers,
+    tag: "Continuity",
+    title: "Synced Progress",
+    description:
+      "Start a lesson on your phone, continue reading on another device, and bookmark favorite courses for when you need them.",
+  },
+  {
+    icon: LuBell,
+    tag: "Habits",
+    title: "Gentle Reminders",
+    description:
+      "Thoughtful notifications for upcoming prayer timings, daily duas, and ongoing lessons without feeling overwhelmed.",
+  },
+];
 
 export default function Showcase() {
   return (
-    <>
-      {/* Hero Section */}
-      <section className="px-4 md:px-8 py-12 md:py-20 max-w-5xl mx-auto">
-        <div className="grid md:grid-cols-2 gap-8 md:gap-12 lg:gap-16 items-center">
-          <div>
-            <p className="flex items-center gap-2 text-sm text-gray-500 mb-4 uppercase tracking-wide">
-              <Image
-                src={QuranImage}
-                alt="Quran icon"
-                width={20}
-                height={20}
-                className="h-5 w-5"
-              />
-              Islamic Learning • iOS & Android App
-            </p>
-            <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6 leading-tight">
-              Read, learn, and grow in your deen every day.
-            </h1>
-
-            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
-              Ar-Rashad brings guided Islamic courses, the Qur&apos;an, trusted
-              reciters, and daily duas, together in one app. So you can learn at
-              your own pace, wherever you are.
-            </p>
-
-            <div className="flex flex-row flex-wrap items-center gap-4 mb-4">
-              <a
-                href="https://play.google.com/store/apps/details?id=com.geodevcode.rashad"
-                aria-label="Download on the App Store"
-                className="inline-block h-13 transition hover:opacity-80"
-              >
+    <main>
+      {/* Hero Band — inspired by CoursesHome editorial grid header */}
+      <section className="border-b border-border-light bg-grid">
+        <div className={`${CONTAINER} py-12 sm:py-16 lg:py-20`}>
+          <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+            <div>
+              <div className="mb-5 inline-flex items-center gap-2 rounded-[4px] border border-border-light bg-white px-2.5 py-1 shadow-xs">
                 <Image
-                  src={AppleBadge}
-                  alt="Download on the App Store"
-                  width={155}
-                  height={52}
-                  className="h-full w-auto"
+                  src={QuranImage}
+                  alt=""
+                  width={16}
+                  height={16}
+                  className="size-4 object-contain"
                 />
-              </a>
-              <a
-                href="https://play.google.com/store/apps/details?id=com.geodevcode.rashad"
-                aria-label="Get it on Google Play"
-                className="inline-block h-13 transition hover:opacity-80"
-              >
-                <Image
-                  src={GoogleBadge}
-                  alt="Get it on Google Play"
-                  width={174}
-                  height={52}
-                  className="h-full w-auto"
-                />
-              </a>
+                <span className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink-secondary">
+                  Web • iOS • Android
+                </span>
+              </div>
+
+              <h1 className="font-heading text-4xl leading-[1.08] tracking-tight text-ink sm:text-5xl lg:text-[3.4rem]">
+                Read, learn, and grow in your deen every day.
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-secondary sm:text-lg">
+                Ar-Rashad Academy brings structured courses in Qur&apos;an,
+                Tajweed, Arabic, and Islamic Studies together with a
+                distraction-free Qur&apos;an reader, trusted reciters, and daily
+                duas — all in one calm companion.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <a
+                  href={WEB_APP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={btnPrimary}
+                >
+                  Start Learning on Web
+                  <LuArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+                <Link href="#preview" className={btnOutline}>
+                  Preview the App
+                </Link>
+              </div>
+
+              <div className="mt-6">
+                <StoreBadges />
+                <p className="mt-2.5 text-xs text-ink-secondary">
+                  Free to start • Offline-friendly recitations • Sync across
+                  devices
+                </p>
+              </div>
             </div>
-            <p className="text-sm text-gray-500">
-              iOS & Android • Offline-friendly Recitations • Learn Anywhere
-            </p>
+
+            {/* Hero Visual */}
+            <div className="relative mx-auto flex w-full max-w-md items-center justify-center lg:max-w-none">
+              <div className="relative flex items-center justify-center gap-4">
+                <div className="w-48 sm:w-56 lg:w-60">
+                  <Image
+                    src={Showcase8}
+                    alt="Ar-Rashad Academy app home screen showing courses"
+                    priority
+                    className="h-auto w-full drop-shadow-2xl"
+                    sizes="(max-width: 640px) 192px, 240px"
+                  />
+                </div>
+                <div className="hidden w-40 translate-y-8 sm:block lg:w-44">
+                  <Image
+                    src={Showcase3}
+                    alt="Ar-Rashad Academy onboarding screen"
+                    priority
+                    className="h-auto w-full drop-shadow-xl"
+                    sizes="176px"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
-          <div className="flex justify-center md:justify-end">
-            <Image
-              src={Showcase3}
-              alt="Ar-rashad app phone mockup"
-              width={250}
-              height={250}
-              className="w-full max-w-sm md:max-w-xs"
-            />
+          {/* Guidance Strip — directly inspired by CoursesHome */}
+          <div className="mt-10 rounded-lg border border-border-light bg-gradient-to-r from-[#fdeee8] via-white to-[#e9ecfb] p-4 sm:mt-12 sm:p-5">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="flex items-start gap-4">
+                <div className="grid size-11 shrink-0 place-items-center rounded-lg bg-white text-brand shadow-xs ring-1 ring-black/5">
+                  <LuSparkles className="size-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-ink">
+                    Not sure where to begin?
+                  </p>
+                  <p className="mt-0.5 max-w-xl text-xs leading-relaxed text-ink-secondary">
+                    Start with beginner-friendly courses in Tajweed, Qur&apos;an
+                    recitation, and Arabic, or open the Qur&apos;an reader and
+                    daily duas right away.
+                  </p>
+                </div>
+              </div>
+              <a
+                href={WEB_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${btnPrimary} shrink-0`}
+              >
+                Browse Courses on Web
+                <LuArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section className="px-8 md:px-8 py-16 md:py-24 max-w-5xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-16">
-          Everything you need to learn and connect with the Qur&apos;an
-        </h2>
-
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-          {/* Feature 1 */}
-          <div className="text-center">
-            <div className="flex justify-center mb-6">
-              <Image
-                src={PrayingTimeImage}
-                alt="prayer time icon"
-                width={64}
-                height={64}
-                className="h-16 w-16"
-              />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">
-              Guided Courses
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              Learn from structured Islamic courses and a growing library, at a
-              pace that suits you.
-            </p>
-          </div>
-
-          {/* Feature 2 */}
-          <div className="text-center">
-            <div className="flex justify-center mb-6">
-              <Image
-                src={QuranImage}
-                alt="Quran icon"
-                width={64}
-                height={64}
-                className="h-16 w-16"
-              />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">
-              Qur&apos;an Reader
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              Read every surah with a clean, distraction-free reader designed
-              for daily recitation.
-            </p>
-          </div>
-
-          {/* Feature 3 */}
-          <div className="text-center">
-            <div className="flex justify-center mb-6">
-              <Image
-                src={AudioImage}
-                alt="Audio icon"
-                width={64}
-                height={64}
-                className="h-16 w-16"
-              />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">
-              Trusted Reciters
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              Listen to your favorite reciters with background audio playback,
-              wherever you are.
-            </p>
-          </div>
-
-          {/* Feature 4 */}
-          <div className="text-center">
-            <div className="flex justify-center mb-6">
-              <Image
-                src={PrayingImage}
-                alt="Prayer time icon"
-                width={64}
-                height={64}
-                className="h-16 w-16"
-              />
-            </div>
-            <h3 className="text-xl font-semibold text-gray-900 mb-3">
-              Daily Duas
-            </h3>
-            <p className="text-gray-600 leading-relaxed">
-              Access authentic duas for every moment of your day, organized and
-              easy to find.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Quick Play Section */}
-      <section className="px-4 md:px-8 py-16 md:py-24 max-w-5xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-16">
-          Built for consistent, everyday learning
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-8 md:gap-12 mb-12">
-          {/* Quick Feature 1 */}
+      {/* Spotlight Carousel Band */}
+      <section className={`${CONTAINER} py-14 sm:py-16`}>
+        <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
           <div>
-            <h3 className="text-xl font-semibold text-emerald-600 mb-3">
-              Islamic Calendar
-            </h3>
-            <p className="text-gray-600">
-              Keep track of important Islamic dates and stay on top of your
-              learning schedule.
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
+              Spotlight
             </p>
+            <h2 className="mt-1 font-heading text-3xl tracking-tight text-ink sm:text-4xl">
+              One academy, built around your day
+            </h2>
           </div>
-
-          {/* Quick Feature 2 */}
-          <div>
-            <h3 className="text-xl font-semibold text-emerald-600 mb-3">
-              Personalized Learning
-            </h3>
-            <p className="text-gray-600">
-              Save your progress, pick up where you left off, and get
-              recommendations tailored to you.
-            </p>
-          </div>
-
-          {/* Quick Feature 3 */}
-          <div>
-            <h3 className="text-xl font-semibold text-emerald-600 mb-3">
-              Reminders & Notifications
-            </h3>
-            <p className="text-gray-600">
-              Gentle reminders to keep your recitation, duas, and courses part
-              of your daily routine.
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-emerald-50 border-l-4 border-emerald-600 p-6 rounded-lg max-w-5xl mx-auto">
-          <p className="text-gray-700 italic">
-            Ar-Rashad is designed to make Islamic learning simple and consistent
-            — a companion for your Qur&apos;an, duas, and studies, wherever life
-            takes you.
+          <p className="max-w-md text-sm text-ink-secondary">
+            Designed so structured study and everyday worship sit side by side.
           </p>
         </div>
+
+        <FeaturedCarousel />
       </section>
 
-      {/* Screenshots Section */}
-      <section className="px-4 md:px-8 py-16 md:py-24 max-w-5xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-900 mb-16">
-          In-App preview
-        </h2>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {/* Screenshot placeholders */}
-          {[
-            { label: "Onboarding", imageUrl: Showcase3 },
-            { label: "Home", imageUrl: Showcase8 },
-            { label: "Explore Library", imageUrl: Showcase7 },
-            { label: "Learn", imageUrl: Showcase4 },
-          ].map((screen, idx) => (
-            <div key={idx} className="text-center">
-              <div className="rounded-3xl lg:aspect-[9/19] mb-2 flex items-center justify-center">
-                <Image
-                  src={screen.imageUrl}
-                  alt="Ar-rashad app showcase image"
-                  width={200}
-                  height={200}
-                  className="-full"
-                />
-              </div>
-              <p className="text-gray-600 text-sm">{screen.label}</p>
+      {/* Curriculum & Pillars Explorer — inspired by CoursesHome tabs + CourseCard */}
+      <section
+        id="tracks"
+        className="scroll-mt-20 border-y border-border-light bg-white/60 py-14 sm:py-16"
+      >
+        <div className={CONTAINER}>
+          <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
+                Everything Inside
+              </p>
+              <h2 className="mt-1 font-heading text-3xl tracking-tight text-ink sm:text-4xl">
+                Explore courses, Qur&apos;an &amp; daily worship
+              </h2>
             </div>
-          ))}
+            <p className="max-w-md text-sm text-ink-secondary">
+              Filter by what you want to explore first — from guided classes to
+              trusted Qari recitations.
+            </p>
+          </div>
+
+          <CurriculumExplorer />
         </div>
       </section>
 
-      {/* Made with Care Section */}
-      <section className="px-4 md:px-8 py-16 md:py-24 max-w-4xl mx-auto text-center">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-8">
-          Built for modern Islamic learning
-        </h2>
-        <p className="text-lg text-gray-600 leading-relaxed">
-          Ar-Rashad brings the Qur&apos;an, reciters, duas, and guided courses
-          into one thoughtfully designed app. It&apos;s built for Muslims who
-          want a reliable companion for daily recitation and learning, with a
-          simple, distraction-free experience on the go.
-        </p>
+      {/* Interactive In-App Screen Preview */}
+      <section id="preview" className={`${CONTAINER} scroll-mt-20 py-14 sm:py-16`}>
+        <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
+              In-App Preview
+            </p>
+            <h2 className="mt-1 font-heading text-3xl tracking-tight text-ink sm:text-4xl">
+              See what&apos;s waiting inside
+            </h2>
+          </div>
+          <p className="max-w-md text-sm text-ink-secondary">
+            Tap any tab to inspect the real mobile experience — light or dark.
+          </p>
+        </div>
+
+        <AppPreviewTabs />
       </section>
-    </>
+
+      {/* Consistency Pillars */}
+      <section
+        id="features"
+        className="scroll-mt-20 border-t border-border-light bg-white/60 py-14 sm:py-16"
+      >
+        <div className={CONTAINER}>
+          <div className="mb-8 max-w-2xl">
+            <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-brand">
+              Everyday Consistency
+            </p>
+            <h2 className="mt-1 font-heading text-3xl tracking-tight text-ink sm:text-4xl">
+              Built for steady, distraction-free learning
+            </h2>
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {CONSISTENCY_PILLARS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="rounded-lg border border-border-light bg-white p-5 transition duration-200 hover:border-neutral-900 hover:shadow-[3px_3px_0_0_#111]"
+                >
+                  <div className="mb-4 flex items-center justify-between">
+                    <span className="grid size-10 place-items-center rounded-md border border-border-light bg-surface text-brand">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                    <span className="font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink-secondary">
+                      {item.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-semibold text-ink">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Final Download CTA Band */}
+      <section id="download" className={`${CONTAINER} scroll-mt-20 py-14 sm:py-16`}>
+        <div className="rounded-lg border border-border-light bg-gradient-to-r from-[#fdeee8] via-white to-[#e9ecfb] p-6 sm:p-10">
+          <div className="mx-auto max-w-2xl text-center">
+            <div className="mx-auto mb-4 grid size-11 place-items-center rounded-lg bg-white text-brand shadow-xs ring-1 ring-black/5">
+              <LuCompass className="size-5" aria-hidden="true" />
+            </div>
+            <h2 className="font-heading text-3xl tracking-tight text-ink sm:text-4xl">
+              Start your learning journey today
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-ink-secondary sm:text-base">
+              Sign in on the web platform or download Ar-Rashad Academy on iOS
+              and Android to carry your courses, Qur&apos;an, trusted reciters,
+              and daily duas wherever life takes you.
+            </p>
+            <div className="mt-6 flex flex-col items-center gap-4">
+              <a
+                href={WEB_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={btnPrimary}
+              >
+                Start Learning on Web
+                <LuArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+              <StoreBadges centered />
+            </div>
+            <p className="mt-4 text-xs text-ink-secondary">
+              Questions or support? Write to us at{" "}
+              <a
+                href="mailto:support@ar-rashad.app"
+                className="font-medium text-brand hover:underline"
+              >
+                support@ar-rashad.app
+              </a>
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }

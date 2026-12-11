@@ -1,60 +1,139 @@
 "use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LuArrowUpRight, LuMenu, LuX } from "react-icons/lu";
 import BrandLogo from "@/public/brandlogo1.png";
-
+import { CONTAINER, WEB_APP_URL, btnPrimary } from "@/lib/button-styles";
 
 const NAV_LINKS = [
-  { href: "/privacy", label: "Privacy Policy" },
-  { href: "/data-deletion", label: "Data Deletion" },
-  { href: "#", label: "Terms of Use" },
+  { href: "/#tracks", label: "Curriculum" },
+  { href: "/#preview", label: "In-App Preview" },
+  { href: "/#features", label: "Daily Companion" },
+  { href: "/privacy", label: "Privacy" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#faf8f3]/80 border-b border-gray-200/50">
-        <div className="px-4 py-4 md:px-8 flex items-center justify-between max-w-5xl mx-auto">
-          <Link href="/" className="flex items-center justify-center gap-2">
-            <div className="text-2xl">
-              <Image
-                src={BrandLogo}
-                width={100}
-                height={100}
-                alt="Ar-rashad brandlogo image"
-                priority
-                className="h-12 w-auto"
-                placeholder="blur"
-                blurDataURL="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mN8/PZxPQAIogM0nyRNiQAAAABJRU5ErkJggg=="
-              />
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-border-light bg-white/85 backdrop-blur-md">
+        <div
+          className={`${CONTAINER} flex h-16 items-center justify-between gap-4`}
+        >
+          <Link
+            href="/"
+            className="flex items-center gap-2.5 text-ink transition hover:opacity-90"
+          >
+            <Image
+              src={BrandLogo}
+              width={48}
+              height={48}
+              alt="Ar-Rashad Academy logo"
+              priority
+              className="h-10 w-auto"
+              placeholder="blur"
+            />
+            <div className="leading-tight">
+              <span className="block text-sm font-semibold tracking-tight text-ink sm:text-base">
+                Ar-Rashad Academy
+              </span>
+              <span className="hidden font-mono text-[10px] uppercase tracking-[0.14em] text-ink-secondary sm:block">
+                Islamic Learning
+              </span>
             </div>
-            <span className="font-semibold text-gray-800">
-              Ar-rashad Academy
-            </span>
           </Link>
-          <div className="hidden md:flex gap-6 text-sm text-gray-600">
-            {NAV_LINKS.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className={
-                  pathname === link.href
-                    ? "text-emerald-700 font-medium"
-                    : "hover:text-gray-800"
-                }
-              >
-                {link.label}
-              </Link>
-            ))}
+
+          <nav
+            aria-label="Primary navigation"
+            className="hidden items-center gap-7 text-sm font-medium text-ink-secondary md:flex"
+          >
+            {NAV_LINKS.map((link) => {
+              const active = pathname === link.href;
+              return (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className={
+                    active
+                      ? "font-semibold text-brand"
+                      : "transition hover:text-ink"
+                  }
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5">
+            <a
+              href={WEB_APP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${btnPrimary} hidden sm:inline-flex`}
+            >
+              Start Learning
+              <LuArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="grid size-9 cursor-pointer place-items-center rounded-md border border-border-light bg-white text-ink transition hover:border-neutral-900 md:hidden"
+            >
+              {menuOpen ? (
+                <LuX className="size-4" aria-hidden="true" />
+              ) : (
+                <LuMenu className="size-4" aria-hidden="true" />
+              )}
+            </button>
           </div>
         </div>
-      </nav>
 
-      {/* Spacer for fixed nav */}
-      <div className="h-20" />
+        {menuOpen && (
+          <div className="border-t border-border-light bg-white px-4 py-4 md:hidden">
+            <div className="flex flex-col gap-3">
+              {NAV_LINKS.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="rounded-md px-2 py-1.5 text-sm font-medium text-ink-secondary transition hover:bg-surface hover:text-ink"
+                >
+                  {link.label}
+                </Link>
+              ))}
+              <Link
+                href="/data-deletion"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-md px-2 py-1.5 text-sm font-medium text-ink-secondary transition hover:bg-surface hover:text-ink"
+              >
+                Data Deletion
+              </Link>
+              <a
+                href={WEB_APP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMenuOpen(false)}
+                className={`${btnPrimary} mt-1 w-full`}
+              >
+                Start Learning
+                <LuArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Spacer for fixed header */}
+      <div className="h-16" />
     </>
   );
 }
