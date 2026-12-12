@@ -1,8 +1,8 @@
+import { CONTAINER, STORE_URL, WEB_APP_URL } from "@/lib/button-styles";
+import StoreBadges from "@/components/StoreBadges";
+import BrandLogo from "@/public/brandlogo.png";
 import Image from "next/image";
 import Link from "next/link";
-import BrandLogo from "@/public/brandlogo.png";
-import StoreBadges from "@/components/StoreBadges";
-import { CONTAINER, STORE_URL, WEB_APP_URL } from "@/lib/button-styles";
 
 const LEARN_LINKS = [
   { label: "Explore Courses", href: WEB_APP_URL, external: true },
@@ -100,9 +100,9 @@ export default function Footer() {
                 <Image
                   src={BrandLogo}
                   alt="Ar-Rashad Academy logo"
-                  width={48}
-                  height={48}
-                  className="h-full w-full object-contain"
+                  width={100}
+                  height={100}
+                  className="h-20 w-full object-cover"
                 />
               </div>
               <div>

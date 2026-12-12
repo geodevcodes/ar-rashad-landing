@@ -32,11 +32,11 @@ export default function Navbar() {
             <div className="flex size-12 items-center justify-center rounded-xl border border-border-light bg-surface p-1 transition group-hover:scale-105">
               <Image
                 src={BrandLogo}
-                width={48}
-                height={48}
+                width={100}
+                height={100}
                 alt="Ar-Rashad Academy logo"
                 priority
-                className="h-full w-full object-contain"
+                className="h-20 w-full object-cover"
                 placeholder="blur"
               />
             </div>
