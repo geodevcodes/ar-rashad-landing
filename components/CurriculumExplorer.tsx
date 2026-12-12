@@ -1,140 +1,160 @@
 "use client";
-import Image, { type StaticImageData } from "next/image";
-import PrayingTimeImage from "@/public/prayertime.png";
+import Image from "next/image";
 import { LuBookOpen, LuSignal } from "react-icons/lu";
 import { WEB_APP_URL } from "@/lib/button-styles";
-import PrayingImage from "@/public/praying.png";
-import QuranImage from "@/public/quran.png";
-import AudioImage from "@/public/audio.png";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-type PillarTab = "all" | "courses" | "quran" | "worship";
+const EXPLORE_COURSES_URL =
+  "https://api.ar-rashad.app/api/v1/courses/explore-courses";
 
-interface LearningTrack {
-  id: string;
-  category: Exclude<PillarTab, "all">;
-  tag: string;
-  title: string;
+interface Course {
+  courseName: string;
+  slug: string;
+  courseBanner?: string;
   description: string;
-  metaLeft: string;
-  metaRight: string;
-  badgeText: string;
-  icon: StaticImageData;
-  iconAlt: string;
-  tint: string;
+  coursePrice?: number;
+  courseInstructor: string;
+  courseDiscount?: number;
+  courseLevel: string;
+  totalLessons: number;
 }
 
-const TABS: { id: PillarTab; label: string; count?: number }[] = [
-  { id: "all", label: "All Features", count: 6 },
-  { id: "courses", label: "Structured Courses", count: 2 },
-  { id: "quran", label: "Qur'an & Audio", count: 2 },
-  { id: "worship", label: "Daily Worship", count: 2 },
-];
+interface CourseResponse {
+  meta: {
+    pageNumber: number;
+    limit: number;
+    totalPages: number;
+  };
+  data: Course[];
+}
 
-const TRACKS: LearningTrack[] = [
-  {
-    id: "tajweed-hifz",
-    category: "courses",
-    tag: "Courses",
-    title: "Tajweed, Hifz & Islamic Studies",
-    description:
-      "Learn step by step with structured video lessons, classroom replays, quizzes, and certificates you earn upon completion.",
-    metaLeft: "Video + Quiz",
-    metaRight: "All Levels",
-    badgeText: "Structured",
-    icon: PrayingTimeImage,
-    iconAlt: "Structured courses icon",
-    tint: "from-[#e9ecfb] via-white to-[#f5f7fa]",
-  },
-  {
-    id: "arabic-foundations",
-    category: "courses",
-    tag: "Arabic",
-    title: "Arabic Language Foundations",
-    description:
-      "Build real reading and comprehension confidence from the alphabet and everyday vocabulary to understanding the Qur'an.",
-    metaLeft: "Guided modules",
-    metaRight: "Beginner → Adv",
-    badgeText: "Self-paced",
-    icon: QuranImage,
-    iconAlt: "Arabic course icon",
-    tint: "from-[#fdeee8] via-white to-[#f5f7fa]",
-  },
-  {
-    id: "quran-reader",
-    category: "quran",
-    tag: "Qur'an",
-    title: "Distraction-Free Qur'an Reader",
-    description:
-      "Browse smoothly by Surah or Juz with a clean reading surface built for calm daily recitation and effortless focus.",
-    metaLeft: "114 Surahs",
-    metaRight: "By Surah & Juz",
-    badgeText: "Reader",
-    icon: QuranImage,
-    iconAlt: "Qur'an reader icon",
-    tint: "from-[#e6f0fb] via-white to-[#f5f7fa]",
-  },
-  {
-    id: "trusted-reciters",
-    category: "quran",
-    tag: "Audio",
-    title: "12+ Trusted Qur'an Reciters",
-    description:
-      "Listen to AbdulBaset, As-Sudais, Al-Husary, Mishari Al-'Afasy, and more in Murattal, Mujawwad, and Muallim styles.",
-    metaLeft: "12+ Qaari",
-    metaRight: "Offline-friendly",
-    badgeText: "Audio",
-    icon: AudioImage,
-    iconAlt: "Audio reciters icon",
-    tint: "from-[#eef6f2] via-white to-[#f5f7fa]",
-  },
-  {
-    id: "daily-duas",
-    category: "worship",
-    tag: "Duas",
-    title: "Authentic Daily Duas & Adhkar",
-    description:
-      "Find supplications for morning, evening, travel, and every moment of your day — neatly organized and easy to revisit.",
-    metaLeft: "Daily Adhkar",
-    metaRight: "Always handy",
-    badgeText: "Organized",
-    icon: PrayingImage,
-    iconAlt: "Daily duas icon",
-    tint: "from-[#fdeee8] via-white to-[#f5f7fa]",
-  },
-  {
-    id: "prayer-calendar",
-    category: "worship",
-    tag: "Routine",
-    title: "Prayer Timings, Calendar & Reminders",
-    description:
-      "See upcoming prayer times at a glance, follow important Islamic dates, and set gentle notifications for your routine.",
-    metaLeft: "Live timings",
-    metaRight: "Daily habits",
-    badgeText: "Sync",
-    icon: PrayingTimeImage,
-    iconAlt: "Prayer timings icon",
-    tint: "from-[#e9ecfb] via-white to-[#f5f7fa]",
-  },
-];
+function formatPrice(price?: number): string {
+  if (price === undefined) return "See details";
+  if (price === 0) return "Free";
+  return `₦${price.toLocaleString("en-NG")}`;
+}
 
 export default function CurriculumExplorer() {
-  const [activeTab, setActiveTab] = useState<PillarTab>("all");
+  const [activeTab, setActiveTab] = useState("all");
+  const [courses, setCourses] = useState<Course[]>([]);
+  const [rotationPage, setRotationPage] = useState(0);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  const visibleTracks =
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadCourses() {
+      try {
+        const firstResponse = await fetch(EXPLORE_COURSES_URL, {
+          signal: controller.signal,
+        });
+        if (!firstResponse.ok) {
+          throw new Error(`Failed to load courses (${firstResponse.status}).`);
+        }
+
+        const firstPage: CourseResponse = await firstResponse.json();
+        const allCourses = [...firstPage.data];
+
+        for (
+          let pageNumber = firstPage.meta.pageNumber + 1;
+          pageNumber <= firstPage.meta.totalPages;
+          pageNumber += 1
+        ) {
+          const pageUrl = new URL(EXPLORE_COURSES_URL);
+          pageUrl.searchParams.set("pageNumber", String(pageNumber));
+          pageUrl.searchParams.set("limit", String(firstPage.meta.limit));
+
+          const pageResponse = await fetch(pageUrl, {
+            signal: controller.signal,
+          });
+          if (!pageResponse.ok) {
+            throw new Error(`Failed to load courses (${pageResponse.status}).`);
+          }
+
+          const page: CourseResponse = await pageResponse.json();
+          allCourses.push(...page.data);
+        }
+
+        setCourses(allCourses);
+      } catch (cause) {
+        if (controller.signal.aborted) return;
+        setError(
+          cause instanceof Error ? cause.message : "Failed to load courses.",
+        );
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false);
+      }
+    }
+
+    void loadCourses();
+    return () => controller.abort();
+  }, []);
+
+  const levels = [...new Set(courses.map((course) => course.courseLevel))].sort();
+  const tabs = [
+    { id: "all", label: "All Courses", count: courses.length },
+    ...levels.map((level) => ({
+      id: level,
+      label: level,
+      count: courses.filter((course) => course.courseLevel === level).length,
+    })),
+  ];
+  const visibleCourses =
     activeTab === "all"
-      ? TRACKS
-      : TRACKS.filter((item) => item.category === activeTab);
+      ? courses
+      : courses.filter((course) => course.courseLevel === activeTab);
+  const pageCount = Math.ceil(visibleCourses.length / 6);
+  const displayedCourses =
+    visibleCourses.length <= 6
+      ? visibleCourses
+      : Array.from({ length: 6 }, (_, index) => {
+          const courseIndex = (rotationPage * 6 + index) % visibleCourses.length;
+          return visibleCourses[courseIndex];
+        });
+
+  useEffect(() => {
+    if (pageCount <= 1) return;
+
+    const timer = window.setInterval(() => {
+      setRotationPage((page) => (page + 1) % pageCount);
+    }, 120_000);
+
+    return () => window.clearInterval(timer);
+  }, [activeTab, pageCount]);
+
+  if (isLoading) {
+    return (
+      <p role="status" className="text-sm text-ink-secondary">
+        Loading courses...
+      </p>
+    );
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className="text-sm text-ink-secondary">
+        {error}
+      </p>
+    );
+  }
+
+  if (courses.length === 0) {
+    return (
+      <p className="text-sm text-ink-secondary">
+        No courses are available right now.
+      </p>
+    );
+  }
 
   return (
     <div>
-      {/* Underline tabs inspired by CoursesHome */}
       <div
         role="tablist"
-        aria-label="Explore Ar-Rashad features"
+        aria-label="Explore courses"
         className="hide-scrollbar mb-6 flex items-center gap-1 overflow-x-auto border-b border-border-light"
       >
-        {TABS.map((tab) => {
+        {tabs.map((tab) => {
           const active = activeTab === tab.id;
           return (
             <button
@@ -142,7 +162,10 @@ export default function CurriculumExplorer() {
               type="button"
               role="tab"
               aria-selected={active}
-              onClick={() => setActiveTab(tab.id)}
+              onClick={() => {
+                setActiveTab(tab.id);
+                setRotationPage(0);
+              }}
               className={`-mb-px flex cursor-pointer items-center gap-2 whitespace-nowrap border-b-2 px-3.5 py-3 text-sm font-medium transition ${
                 active
                   ? "border-brand text-ink"
@@ -150,65 +173,68 @@ export default function CurriculumExplorer() {
               }`}
             >
               <span>{tab.label}</span>
-              {tab.count !== undefined && (
-                <span
-                  className={`grid min-w-5 place-items-center rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
-                    active
-                      ? "bg-neutral-900 text-white"
-                      : "bg-surface-muted text-ink-secondary"
-                  }`}
-                >
-                  {tab.count}
-                </span>
-              )}
+              <span
+                className={`grid min-w-5 place-items-center rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums ${
+                  active
+                    ? "bg-neutral-900 text-white"
+                    : "bg-surface-muted text-ink-secondary"
+                }`}
+              >
+                {tab.count}
+              </span>
             </button>
           );
         })}
       </div>
 
-      {/* CourseCard-style tactile grid */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleTracks.map((track) => (
+        {displayedCourses.map((course) => (
           <article
-            key={track.id}
+            key={course.slug}
             className="animate-fade-in group relative flex h-full flex-col overflow-hidden rounded-lg border border-border-light bg-white transition duration-200 hover:border-neutral-900 hover:shadow-[3px_3px_0_0_#111]"
           >
-            {/* Card top header */}
-            <div
-              className={`relative flex h-36 items-center justify-center border-b border-border-light bg-gradient-to-br ${track.tint}`}
-            >
+            <div className="relative flex h-36 items-center justify-center overflow-hidden border-b border-border-light bg-gradient-to-br from-[#e9ecfb] via-white to-[#f5f7fa]">
+              {course.courseBanner && (
+                <Image
+                  src={course.courseBanner}
+                  alt=""
+                  width={640}
+                  height={360}
+                  unoptimized
+                  className="absolute inset-0 size-full object-cover"
+                />
+              )}
+              {course.courseBanner && (
+                <div
+                  className="absolute inset-0 bg-neutral-900/25"
+                  aria-hidden="true"
+                />
+              )}
               <span className="absolute left-3 top-3 rounded-[3px] bg-neutral-900/75 px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-white">
-                {track.tag}
+                Courses
               </span>
               <span className="absolute right-3 top-3 rounded-[3px] border border-border-light bg-white/95 px-2 py-0.5 text-[10px] font-semibold text-brand">
-                {track.badgeText}
+                {/* {formatPrice(course.coursePrice)}
+                {course.courseDiscount ? ` · ${course.courseDiscount}% off` : ""} */}
+                See details
               </span>
-              <div className="grid size-16 place-items-center rounded-xl border border-border-light bg-white shadow-xs transition duration-300 group-hover:scale-105">
-                <Image
-                  src={track.icon}
-                  alt={track.iconAlt}
-                  width={44}
-                  height={44}
-                  className="size-10 object-contain"
-                />
-              </div>
+              
             </div>
 
-            {/* Card body */}
             <div className="flex flex-1 flex-col gap-2.5 p-4">
               <h3 className="text-base font-semibold leading-snug text-ink">
                 <a
-                  href={WEB_APP_URL}
+                  href={`${WEB_APP_URL}student/${course.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="after:absolute after:inset-0 after:content-[''] focus:outline-none"
                 >
-                  {track.title}
+                  {course.courseName}
                 </a>
               </h3>
 
-              <p className="text-xs leading-relaxed text-ink-secondary">
-                {track.description}
+              <p className="line-clamp-3 text-xs leading-relaxed text-ink-secondary">
+                {course.description}
               </p>
 
               <div className="mt-auto flex items-center justify-between gap-3 pt-3">
@@ -218,14 +244,14 @@ export default function CurriculumExplorer() {
                       className="size-3 text-brand"
                       aria-hidden="true"
                     />
-                    {track.metaLeft}
+                    {course.totalLessons} lessons
                   </span>
                   <span className="inline-flex items-center gap-1">
                     <LuSignal
                       className="size-3 text-brand"
                       aria-hidden="true"
                     />
-                    {track.metaRight}
+                    {course.courseLevel}
                   </span>
                 </div>
 
